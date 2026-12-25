@@ -6,26 +6,23 @@ icon: snap/gui/gitleaks.png
 summary: Find secrets in Git repositories, files and standard input
 description: |
   Gitleaks detects passwords, API keys, tokens and other secrets in the
-  history of Git repositories, in directories and files, and in text read
-  from standard input. It prints findings or writes them as JSON, CSV,
-  JUnit, SARIF or a custom template, and its rules can be extended with a
-  TOML file.
+  history of Git repositories, in directories and files, and in text read from
+  standard input. It prints findings or writes them as JSON, CSV, JUnit, SARIF
+  or a custom template, and its rules can be extended with a TOML file.
 
-  **Examples**
+  **Getting started**
+
+  Scan a repository, a folder, standard input or your staged changes:
 
      gitleaks git -v ~/projects/my-project
      gitleaks dir -v ~/projects/my-project
      cat notes.txt | gitleaks stdin
      gitleaks git --pre-commit --staged --redact -v
 
-  **File access**
+  **Access**
 
-  Gitleaks can scan repositories and files in your home directory. To
-  also scan USB drives and other removable media (/media, /mnt), run:
-
-     sudo snap connect gitleaks:removable-media
-
-  The snap includes Git and has no network access.
+  Gitleaks can scan repositories and files in your home directory. It has no
+  network access.
 license: MIT
 grade: stable
 confinement: strict
